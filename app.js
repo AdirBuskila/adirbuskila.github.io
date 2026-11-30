@@ -528,7 +528,7 @@ periods.forEach((p) => {
   section.className = 'period';
   section.setAttribute('aria-label', title.toLowerCase());
   section.innerHTML = `
-    <div class="period-head">
+    <div class="period-head tagline">
       <h2 class="period-title">${title}</h2>
       <span class="period-count">${count}</span>
     </div>`;

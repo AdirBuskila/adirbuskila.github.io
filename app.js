@@ -16,12 +16,12 @@
 const tools = [
   // --- Year 1 · Semester A ---
   {
-    subject: 'Linear Algebra',
-    nameHe: 'אלגברה ליניארית',
+    subject: 'Linear Algebra & Data Representation A',
+    nameHe: 'אלגברה לינארית וייצוג נתונים – חלק א',
     year: 1,
     sem: 'A',
     tag: 'EXAM TRAINER',
-    blurb: 'Parameter systems, bases, linear maps and diagonalization — 332 real exam questions with guided steps and self-graded rubrics.',
+    blurb: 'Vectors, complex numbers, Gauss elimination, matrices and determinants — 332 real exam questions with guided steps and self-graded rubrics.',
     status: 'live',
     url: 'https://adirbuskila.github.io/linear-algebra-quiz/',
     repo: 'https://github.com/AdirBuskila/linear-algebra-quiz',
@@ -29,8 +29,8 @@ const tools = [
     glyph: 'matrix',
   },
   {
-    subject: 'Discrete Math 1',
-    nameHe: 'בדידה 1',
+    subject: 'Discrete Math for CS',
+    nameHe: 'מתמטיקה בדידה למדעי המחשב',
     year: 1,
     sem: 'A',
     tag: 'EXAM TRAINER',
@@ -42,21 +42,8 @@ const tools = [
     glyph: 'venn',
   },
   {
-    subject: 'Intro to CS',
-    nameHe: 'מבוא למדעי המחשב',
-    year: 1,
-    sem: 'A',
-    tag: 'EXAM TRAINER',
-    blurb: 'Recursion, strings, matrices and array algorithms in C — real exam questions with guided steps and self-graded rubrics.',
-    status: 'live',
-    url: 'https://adirbuskila.github.io/intro-cs-quiz/',
-    repo: 'https://github.com/AdirBuskila/intro-cs-quiz',
-    accent: '#4ade80',
-    glyph: 'prompt',
-  },
-  {
-    subject: 'Intro to Computer Systems',
-    nameHe: 'מבוא למערכות מחשב',
+    subject: 'From Silicon to High-Level Language',
+    nameHe: 'מסיליקון לשפה עילית',
     year: 1,
     sem: 'A',
     tag: 'EXAM TRAINER',
@@ -66,6 +53,41 @@ const tools = [
     repo: 'https://github.com/AdirBuskila/computer-systems-quiz',
     accent: '#94a3b8',
     glyph: 'chip',
+  },
+  {
+    subject: 'Intro to Analysis',
+    nameHe: 'מבוא לאנליזה',
+    year: 1,
+    sem: 'A',
+    tag: 'EXAM TRAINER',
+    blurb: 'Sequences, limits and continuity — real exam questions from the analysis part of Calculus 1, with guided steps.',
+    status: 'live',
+    url: 'https://adirbuskila.github.io/calculus-1-quiz/',
+    repo: 'https://github.com/AdirBuskila/calculus-1-quiz',
+    accent: '#fb7185',
+    glyph: 'integral',
+  },
+  {
+    subject: 'Computational & Programming Thinking',
+    nameHe: 'חשיבה חישובית ותכנותית',
+    year: 1,
+    sem: 'A',
+    status: 'soon',
+    accent: '#a3e635',
+    glyph: 'prompt',
+  },
+  {
+    subject: 'Intro to CS (C, legacy)',
+    nameHe: 'מבוא למדעי המחשב (תוכנית קודמת)',
+    year: 1,
+    sem: 'A',
+    tag: 'EXAM TRAINER',
+    blurb: 'Recursion, strings, matrices and array algorithms in C — real exam questions with guided steps and self-graded rubrics.',
+    status: 'live',
+    url: 'https://adirbuskila.github.io/intro-cs-quiz/',
+    repo: 'https://github.com/AdirBuskila/intro-cs-quiz',
+    accent: '#4ade80',
+    glyph: 'prompt',
   },
 
   // --- Year 1 · Semester B ---
@@ -538,7 +560,8 @@ document.getElementById('deck-count').textContent =
    ========================================================================== */
 
 const starRepos = [
-  ...tools.filter((t) => t.repo).map((t) => ({ label: t.subject, repo: t.repo, accent: t.accent })),
+  ...tools.filter((t, i) => t.repo && tools.findIndex((u) => u.repo === t.repo) === i)
+    .map((t) => ({ label: t.subject, repo: t.repo, accent: t.accent })),
   { label: 'This deck', repo: 'https://github.com/AdirBuskila/adirbuskila.github.io', accent: '#22d3ee' },
 ];
 

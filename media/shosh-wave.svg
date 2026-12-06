@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 236 236" width="236" height="236" direction="ltr" role="img" aria-label="שוש מנופפת לשלום">
+<!-- Shosh, the video presenter (course-factory/video/shosh.py), waving hello on a loop. SMIL animation (no CSS, no script):
+     it runs inside an <img> on every browser, phones included. -->
+<defs><clipPath id="c"><circle cx="100" cy="106" r="94"/></clipPath></defs>
+<circle cx="100" cy="106" r="96" fill="#181a33" stroke="#2dd4bf" stroke-width="4"/>
+<g clip-path="url(#c)">
+  <g><animateTransform attributeName="transform" type="rotate" dur="2.8s" repeatCount="indefinite" keyTimes="0;0.08;0.17;0.26;0.35;0.44;0.52;1" values="0 100 150;-1.5 100 150;-3 100 150;-3 100 150;-3 100 150;-3 100 150;0 100 150;0 100 150"/>
+  <path d="M46 104 Q44 40 100 36 Q156 40 154 104 L160 178 Q130 190 100 186 Q70 190 40 178 Z" fill="#3a2621"/>
+  </g>
+  <rect x="88" y="138" width="24" height="26" rx="8" fill="#f4c9a8"/>
+  <path d="M28 236 Q34 176 72 164 Q100 176 128 164 Q166 176 172 236 Z" fill="#2dd4bf"/>
+  <path d="M84 166 L100 186 L116 166" fill="none" stroke="#e8fffb" stroke-width="5" stroke-linejoin="round"/>
+  <g><animateTransform attributeName="transform" type="rotate" dur="2.8s" repeatCount="indefinite" keyTimes="0;0.08;0.17;0.26;0.35;0.44;0.52;1" values="0 100 150;-1.5 100 150;-3 100 150;-3 100 150;-3 100 150;-3 100 150;0 100 150;0 100 150"/>
+  <ellipse cx="100" cy="100" rx="45" ry="50" fill="#f4c9a8"/>
+  <ellipse cx="55" cy="104" rx="7" ry="10" fill="#f4c9a8"/><ellipse cx="145" cy="104" rx="7" ry="10" fill="#f4c9a8"/>
+  <circle cx="55" cy="117" r="3.5" fill="#38bdf8"/><circle cx="145" cy="117" r="3.5" fill="#38bdf8"/>
+  <path d="M55 92 Q58 50 100 50 Q142 50 145 92 Q128 70 104 74 Q90 64 72 76 Q62 82 55 92 Z" fill="#3a2621"/>
+  <path d="M74 86 Q83 81 92 85" fill="none" stroke="#3a2621" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M108 85 Q117 81 126 86" fill="none" stroke="#3a2621" stroke-width="3.5" stroke-linecap="round"/>
+  <g><animate attributeName="opacity" dur="4.2s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.93;0.97;1" values="1;0;1;1"/><ellipse cx="83" cy="100" rx="5.5" ry="7.5" fill="#1d1830"/><ellipse cx="117" cy="100" rx="5.5" ry="7.5" fill="#1d1830"/>
+    <circle cx="85" cy="97" r="2" fill="#fff"/><circle cx="119" cy="97" r="2" fill="#fff"/></g>
+  <g opacity="0"><animate attributeName="opacity" dur="4.2s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.93;0.97;1" values="0;1;0;0"/><path d="M77 101 Q83 105 89 101" fill="none" stroke="#1d1830" stroke-width="3" stroke-linecap="round"/>
+    <path d="M111 101 Q117 105 123 101" fill="none" stroke="#1d1830" stroke-width="3" stroke-linecap="round"/></g>
+  <g fill="none" stroke="#c9cdf0" stroke-width="2.4"><circle cx="83" cy="100" r="14"/><circle cx="117" cy="100" r="14"/>
+    <path d="M97 99 Q100 96 103 99"/></g>
+  <ellipse cx="72" cy="120" rx="8" ry="5" fill="#fb7185" opacity=".35"/><ellipse cx="128" cy="120" rx="8" ry="5" fill="#fb7185" opacity=".35"/>
+  <path d="M97 110 Q100 114 103 110" fill="none" stroke="#d9a07f" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M87 123 Q100 121 113 123 Q111 140 100 141 Q89 140 87 123 Z" fill="#7a2338"/>
+  <path d="M93 134 Q100 130 107 134 Q104 140 100 140 Q96 140 93 134 Z" fill="#fb7185"/>
+  <path d="M88 123.5 Q100 122 112 123.5 L111 126.5 Q100 125.5 89 126.5 Z" fill="#fff"/>
+  </g>
+</g>
+<!-- waving arm: sleeve from the shoulder to the elbow, then the forearm + hand rock around the elbow -->
+<path d="M150 196 L186 156" stroke="#2dd4bf" stroke-width="24" stroke-linecap="round"/>
+<g><animateTransform attributeName="transform" type="rotate" dur="2.8s" repeatCount="indefinite" keyTimes="0;0.08;0.17;0.26;0.35;0.44;0.52;1" values="0 186 156;-20 186 156;12 186 156;-20 186 156;12 186 156;-8 186 156;0 186 156;0 186 156"/>
+  <path d="M186 156 L198 104" stroke="#f4c9a8" stroke-width="16" stroke-linecap="round"/>
+  <g fill="#f4c9a8" stroke="#d9a07f" stroke-width="1.6">
+    <rect x="186" y="58" width="8.5" height="26" rx="4.25"/>
+    <rect x="195.5" y="54" width="8.5" height="29" rx="4.25"/>
+    <rect x="205" y="58" width="8.5" height="26" rx="4.25"/>
+    <rect x="214" y="66" width="8" height="21" rx="4"/>
+    <rect x="175" y="80" width="8" height="20" rx="4" transform="rotate(-38 179 90)"/>
+    <ellipse cx="203" cy="90" rx="18" ry="16" stroke="none"/>
+  </g>
+</g>
+<rect x="64" y="204" width="72" height="28" rx="14" fill="#2dd4bf"/>
+<text x="100" y="224" text-anchor="middle" font-size="19" font-weight="700" fill="#0a0c18" font-family="Segoe UI,Arial,sans-serif">שוש</text>
+</svg>

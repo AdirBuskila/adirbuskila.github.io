@@ -7,6 +7,30 @@ One shareable URL instead of one link at a time: **https://adirbuskila.github.io
 
 Hand-rolled static site — no framework, no build step, no dependencies.
 
+## Video courses
+
+[![All years in video: 815 videos across 20 courses](media/videos.png)](https://adirbuskila.github.io/)
+
+Every course app has a video course: short Hebrew lessons, presented by Shosh,
+that walk through the exam material step by step. **815 videos across 20 courses
+are live on YouTube, free:**
+
+| Year | Courses | Videos |
+|---|---|---|
+| Year 1 | Computational & Programming Thinking (48), Discrete Math 1 (63), Intro to Analysis (58), Linear Algebra (57), From Silicon to High-Level Language (56), Intro to CS (35), Discrete Math 2 (34), Data Structures (33), Advanced Programming Workshop (33), OOP (28) | 445 |
+| Year 2 | Probability (55), Calculus 2 (42), Computer Networks (39), Algebra 2 (37), Machine Learning (36), Software Engineering (35), Algorithms 1 (33), Data Science (30) | 307 |
+| Year 3 | Automata (34), Computability (29) | 63 |
+
+Each app lists its videos in its own `videos.js`. The card above is a 1600×1600
+screenshot of [`media/videos-template.html`](media/videos-template.html), whose counts are typed in by hand.
+After you publish more videos, update the counts in the template and re-shoot it:
+
+```
+& "C:\Program Files\Google\Chrome\Application\chrome.exe" --headless=new --hide-scrollbars `
+  --window-size=1600,1600 --virtual-time-budget=3000 `
+  --screenshot="media/videos.png" "file:///$PWD/media/videos-template.html".Replace('\','/')
+```
+
 ## The look
 
 The background is a live WebGL "signal": ribbons of light resolved through a
@@ -41,8 +65,8 @@ Courses still being built are `status: 'soon'` entries with just `subject`,
 status: 'soon',  →  status: 'live',
 ```
 
-and add `tag`, `blurb`, `url` and `repo` (drop `nameHe`; the glyph is already
-set, or add a new one to the `glyphs` map). It keeps its year/semester section;
+and add `tag`, `blurb`, `url` and `repo` (keep `nameHe`: it shows under the
+English title; the glyph is already set, or add a new one to the `glyphs` map). It keeps its year/semester section;
 the compact card just becomes a full tile. No CSS changes are needed: live tiles
 use a uniform 1 / 2 / 3 column grid and BUILDING cards a matching one.
 

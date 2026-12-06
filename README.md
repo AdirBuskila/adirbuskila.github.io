@@ -9,7 +9,7 @@ Hand-rolled static site — no framework, no build step, no dependencies.
 
 ## Video courses
 
-[![Every course, on video: 815 videos across 20 courses](media/videos.png)](https://adirbuskila.github.io/)
+[![Every course, on video: 815 videos across 20 courses](media/video-courses.png)](https://adirbuskila.github.io/)
 
 Every course app has a video course: short lessons, presented by Shosh, that walk
 through the exam material step by step. **815 videos across 20 courses are live
@@ -31,7 +31,7 @@ publishing more videos, update that map and re-shoot:
 & "C:\Program Files\Google\Chrome\Application\chrome.exe" --headless=new --disable-gpu `
   --enable-unsafe-swiftshader --force-prefers-reduced-motion `
   --hide-scrollbars --window-size=1600,900 --virtual-time-budget=9000 `
-  --screenshot="media/videos.png" "file:///$PWD/media/videos-template.html".Replace('\','/')
+  --screenshot="media/video-courses.png" "file:///$PWD/media/videos-template.html".Replace('\','/')
 ```
 
 `media/videos-he.png` is the Hebrew square version for social posts.

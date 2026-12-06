@@ -1,53 +1,204 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl"><head>
-<!-- Source of videos.png. Screenshot at 1600x1600 (see README). Counts are hand-entered from each app's videos.js. --><meta charset="UTF-8">
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Video courses card. Screenshot at 1600x900 to regenerate videos.png (see README)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{width:1600px;height:1600px;overflow:hidden;font-family:'Rubik','Noto Color Emoji',sans-serif;color:#fff;
- background:radial-gradient(900px 700px at 100% 0%,#143a3a 0%,transparent 60%),radial-gradient(800px 600px at 0% 100%,#2a1f4a 0%,transparent 60%),#0a0c16}
-.wrap{padding:84px 90px 0}
-header{display:flex;justify-content:space-between;align-items:flex-start}
-.pill{display:inline-block;background:#2dd4bf;color:#0a0c16;font-weight:700;font-size:38px;padding:14px 40px;border-radius:40px}
-h1{font-size:118px;font-weight:900;line-height:1.02;margin:26px 0 22px;letter-spacing:-1px}
-.sub{font-size:36px;color:#a8acc8}.sub b{color:#2dd4bf;font-weight:900}
-.shosh{width:300px;height:300px;margin-top:10px}
-.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:46px}
-.col{display:flex;flex-direction:column;gap:14px}
-.yh{display:flex;justify-content:space-between;align-items:baseline;padding:0 6px 10px;border-bottom:2px solid #2dd4bf55;margin-bottom:4px}
-.yh .y{font-size:40px;font-weight:900}
-.yh .n{font-size:30px;font-weight:700;color:#2dd4bf}
-.row{display:flex;align-items:center;gap:14px;background:#171a33;border:2px solid #262a4d;border-radius:18px;height:68px;padding:0 20px}
-.row .e{font-size:32px;width:40px;text-align:center}
-.row .t{flex:1;font-size:29px;font-weight:700;white-space:nowrap}
-.row .c{font-size:27px;color:#9a9ec0;font-weight:500}
-.total{margin-top:14px;flex:1;border-radius:26px;background:linear-gradient(160deg,#1d5c55,#171a33 75%);border:2px solid #2dd4bf88;
- display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.total .big{font-size:170px;font-weight:900;line-height:1;color:#2dd4bf}
-.total .lbl{font-size:40px;font-weight:700;margin-top:10px}
-.total .s{font-size:27px;color:#a8acc8;margin-top:12px}
-footer{position:absolute;bottom:70px;left:90px;right:90px;display:flex;justify-content:space-between;align-items:center}
-footer .l{font-size:44px;font-weight:700;color:#2dd4bf}
-footer .u{font-size:46px;font-weight:700;direction:ltr}
-</style></head><body><div class="wrap">
-<header>
- <div><span class="pill">שנים א׳–ג׳ במדעי המחשב</span>
-  <h1>כל התואר<br>בווידאו, באוויר!</h1>
-  <div class="sub">20 קורסים, צעד אחר צעד, עם המרצה שלכם: <b>שוש</b></div></div>
- <img class="shosh" src="shosh-wave.svg">
-</header>
-<div class="cols" id="cols"></div>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { color-scheme: dark; }
+  body { width: 1600px; height: 900px; overflow: hidden; background: #0a0b0e; color: #eceef4; font-family: 'Space Grotesk', sans-serif; }
+
+  /* live signal background (signal.js) — same layering rule as the site:
+     canvas at z 0, content at z 1, never negative z-index */
+  #signal { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; display: block; }
+  .vignette { position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background: radial-gradient(130% 100% at 50% 40%, transparent 45%, rgba(0,0,0,.6) 100%); }
+  /* keeps the left column legible where the ribbons cross the text */
+  .shade { position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background: linear-gradient(90deg, rgba(10,11,14,.9) 0%, rgba(10,11,14,.72) 34%, rgba(10,11,14,.25) 50%, transparent 58%); }
+  .grain { position: fixed; inset: 0; z-index: 0; opacity: .45; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E"); }
+
+  .card { position: relative; z-index: 1; width: 1600px; height: 900px; padding: 54px 60px 54px 72px;
+    display: flex; align-items: center; justify-content: space-between; gap: 44px; }
+
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  .left { width: 392px; flex: none; }
+  .handle { display: inline-flex; align-items: center; gap: 12px; font-size: 17px; font-weight: 600; letter-spacing: .18em; color: #737b88; }
+  .handle .dot { width: 9px; height: 9px; border-radius: 50%; background: #22d3ee; box-shadow: 0 0 12px #22d3ee, 0 0 3px #22d3ee; }
+  .handle b { color: #22d3ee; font-weight: 600; }
+  .handle .sep { opacity: .35; }
+  .name { font-size: 92px; font-weight: 700; letter-spacing: -0.045em; line-height: .96; color: #fff; margin: 24px 0 22px;
+    text-shadow: 0 2px 24px rgba(0,0,0,.55), 0 0 60px rgba(0,0,0,.5); }
+  .sub { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: 31px; line-height: 1.22; color: #a4abb7; max-width: 19ch;
+    text-shadow: 0 1px 18px rgba(0,0,0,.7), 0 0 40px rgba(0,0,0,.6); }
+  .url { font-size: 18px; font-weight: 600; letter-spacing: .1em; color: #737b88; margin-top: 40px; }
+  .url b { color: #eceef4; font-weight: 600; }
+
+  /* all live tools, grouped by year — built from the tools array in app.js */
+  .board { flex: 1; display: flex; flex-direction: column; gap: 14px; }
+  .yr { display: flex; flex-direction: column; gap: 8px; }
+  .yr-head { display: flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 600; letter-spacing: .2em; color: #a4abb7;
+    text-shadow: 0 0 6px #0a0b0e, 0 0 14px #0a0b0e, 0 0 24px #0a0b0e; }
+  .yr-head b { color: #fff; font-weight: 600; }
+  .yr-head::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(255,255,255,.14), transparent); }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .tile {
+    position: relative; height: 44px; padding: 0 12px; border-radius: 12px; overflow: hidden;
+    border: 1px solid var(--ad);
+    background: linear-gradient(160deg, rgba(21,23,31,.72), rgba(9,10,14,.82));
+    -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 18px 40px -28px rgba(0,0,0,.9);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .tile::after { content: ''; position: absolute; inset: 0;
+    background: radial-gradient(140px 60px at 0% 50%, var(--af), transparent 75%); }
+  .tile > * { position: relative; z-index: 1; }
+  .g { flex: none; display: flex; color: var(--a); filter: drop-shadow(0 0 6px var(--ad)); }
+  .g svg { width: 19px; height: 19px; }
+  .t { font-size: 14.5px; font-weight: 700; letter-spacing: -0.01em; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* video card overrides */
+  .card { padding: 70px 70px 70px 90px; gap: 40px; }
+  .left { width: 510px; }
+  .shosh { width: 140px; height: 140px; display: block; margin-bottom: 30px; }
+  .handle { font-size: 19px; white-space: nowrap; }
+  .name { font-size: 84px; margin: 24px 0 26px; }
+  .sub { font-size: 32px; max-width: 24ch; }
+  .url { font-size: 20px; margin-top: 44px; }
+  .board { gap: 20px; }
+  .yr-head { font-size: 13px; }
+  .grid { gap: 10px; }
+  .tile { height: 58px; padding: 0 14px; gap: 10px; }
+  .g svg { width: 22px; height: 22px; }
+  .t { font-size: 17.5px; flex: 1; }
+  .n { font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 600; color: var(--a); }
+</style>
+</head>
+<body>
+<canvas id="signal" aria-hidden="true"></canvas>
+<div class="shade"></div>
+<div class="vignette"></div>
+<div class="grain"></div>
+
+<div class="card">
+  <div class="left">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 236 236" width="236" height="236" direction="ltr" role="img" aria-label="Shosh, the presenter, waving">
+<defs><clipPath id="c"><circle cx="100" cy="106" r="94"/></clipPath></defs>
+<circle cx="100" cy="106" r="96" fill="#181a33" stroke="#2dd4bf" stroke-width="4"/>
+<g clip-path="url(#c)">
+  <g><animateTransform attributeName="transform" type="rotate" dur="2.8s" repeatCount="indefinite" keyTimes="0;0.08;0.17;0.26;0.35;0.44;0.52;1" values="0 100 150;-1.5 100 150;-3 100 150;-3 100 150;-3 100 150;-3 100 150;0 100 150;0 100 150"/>
+  <path d="M46 104 Q44 40 100 36 Q156 40 154 104 L160 178 Q130 190 100 186 Q70 190 40 178 Z" fill="#3a2621"/>
+  </g>
+  <rect x="88" y="138" width="24" height="26" rx="8" fill="#f4c9a8"/>
+  <path d="M28 236 Q34 176 72 164 Q100 176 128 164 Q166 176 172 236 Z" fill="#2dd4bf"/>
+  <path d="M84 166 L100 186 L116 166" fill="none" stroke="#e8fffb" stroke-width="5" stroke-linejoin="round"/>
+  <g><animateTransform attributeName="transform" type="rotate" dur="2.8s" repeatCount="indefinite" keyTimes="0;0.08;0.17;0.26;0.35;0.44;0.52;1" values="0 100 150;-1.5 100 150;-3 100 150;-3 100 150;-3 100 150;-3 100 150;0 100 150;0 100 150"/>
+  <ellipse cx="100" cy="100" rx="45" ry="50" fill="#f4c9a8"/>
+  <ellipse cx="55" cy="104" rx="7" ry="10" fill="#f4c9a8"/><ellipse cx="145" cy="104" rx="7" ry="10" fill="#f4c9a8"/>
+  <circle cx="55" cy="117" r="3.5" fill="#38bdf8"/><circle cx="145" cy="117" r="3.5" fill="#38bdf8"/>
+  <path d="M55 92 Q58 50 100 50 Q142 50 145 92 Q128 70 104 74 Q90 64 72 76 Q62 82 55 92 Z" fill="#3a2621"/>
+  <path d="M74 86 Q83 81 92 85" fill="none" stroke="#3a2621" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M108 85 Q117 81 126 86" fill="none" stroke="#3a2621" stroke-width="3.5" stroke-linecap="round"/>
+  <g><animate attributeName="opacity" dur="4.2s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.93;0.97;1" values="1;0;1;1"/><ellipse cx="83" cy="100" rx="5.5" ry="7.5" fill="#1d1830"/><ellipse cx="117" cy="100" rx="5.5" ry="7.5" fill="#1d1830"/>
+    <circle cx="85" cy="97" r="2" fill="#fff"/><circle cx="119" cy="97" r="2" fill="#fff"/></g>
+  <g opacity="0"><animate attributeName="opacity" dur="4.2s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.93;0.97;1" values="0;1;0;0"/><path d="M77 101 Q83 105 89 101" fill="none" stroke="#1d1830" stroke-width="3" stroke-linecap="round"/>
+    <path d="M111 101 Q117 105 123 101" fill="none" stroke="#1d1830" stroke-width="3" stroke-linecap="round"/></g>
+  <g fill="none" stroke="#c9cdf0" stroke-width="2.4"><circle cx="83" cy="100" r="14"/><circle cx="117" cy="100" r="14"/>
+    <path d="M97 99 Q100 96 103 99"/></g>
+  <ellipse cx="72" cy="120" rx="8" ry="5" fill="#fb7185" opacity=".35"/><ellipse cx="128" cy="120" rx="8" ry="5" fill="#fb7185" opacity=".35"/>
+  <path d="M97 110 Q100 114 103 110" fill="none" stroke="#d9a07f" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M87 123 Q100 121 113 123 Q111 140 100 141 Q89 140 87 123 Z" fill="#7a2338"/>
+  <path d="M93 134 Q100 130 107 134 Q104 140 100 140 Q96 140 93 134 Z" fill="#fb7185"/>
+  <path d="M88 123.5 Q100 122 112 123.5 L111 126.5 Q100 125.5 89 126.5 Z" fill="#fff"/>
+  </g>
+</g>
+<path d="M150 196 L186 156" stroke="#2dd4bf" stroke-width="24" stroke-linecap="round"/>
+<g><animateTransform attributeName="transform" type="rotate" dur="2.8s" repeatCount="indefinite" keyTimes="0;0.08;0.17;0.26;0.35;0.44;0.52;1" values="0 186 156;-20 186 156;12 186 156;-20 186 156;12 186 156;-8 186 156;0 186 156;0 186 156"/>
+  <path d="M186 156 L198 104" stroke="#f4c9a8" stroke-width="16" stroke-linecap="round"/>
+  <g fill="#f4c9a8" stroke="#d9a07f" stroke-width="1.6">
+    <rect x="186" y="58" width="8.5" height="26" rx="4.25"/>
+    <rect x="195.5" y="54" width="8.5" height="29" rx="4.25"/>
+    <rect x="205" y="58" width="8.5" height="26" rx="4.25"/>
+    <rect x="214" y="66" width="8" height="21" rx="4"/>
+    <rect x="175" y="80" width="8" height="20" rx="4" transform="rotate(-38 179 90)"/>
+    <ellipse cx="203" cy="90" rx="18" ry="16" stroke="none"/>
+  </g>
+</g>
+</svg>
+    <div class="handle mono"><span class="dot"></span><b id="count">VIDEOS</b><span class="sep">·</span>@ADIRBUSKILA</div>
+    <div class="name">Every course,<br>on video</div>
+    <div class="sub">Short lessons with Shosh that walk through the exam material step by step. Free on YouTube.</div>
+    <div class="url mono"><b>adirbuskila.github.io</b></div>
+  </div>
+  <div class="board" id="board"></div>
 </div>
-<footer><div class="l">815 סרטונים, בחינם</div><div class="u">adirbuskila.github.io</div></footer>
+
+<!-- app.js renders the site into these; the card only borrows its tools + glyphs -->
+<div hidden><div id="deck"></div><span id="deck-count"></span></div>
+<script src="../app.js"></script>
 <script>
-const Y=[
- ['שנה א׳',[['💡','חשיבה חישובית ותכנותית',48],['🧮','אלגברה לינארית',57],['♾️','מתמטיקה בדידה 1',63],['🔌','מסיליקון לשפה עילית',56],['📐','מבוא לאנליזה',58],['🐍','מבוא למדעי המחשב',35],['🔗','מתמטיקה בדידה 2',34],['🌳','מבני נתונים',33],['🛠️','סדנה מתקדמת בתכנות',33],['🧩','תכנות מונחה עצמים',28]]],
- ['שנה ב׳',[['🧮','אינפי 2',42],['📐','אלגברה 2',37],['🧠','אלגוריתמים 1',33],['🎲','הסתברות',55],['📊','מבוא למדעי הנתונים',30],['🌐','רשתות תקשורת',39],['🧩','הנדסת תוכנה',35],['🤖','למידת מכונה',36]]],
- ['שנה ג׳',[['🔀','אוטומטים ושפות פורמליות',34],['⚙️','חישוביות וסיבוכיות',29]]]];
-const cols=document.getElementById('cols');
-Y.forEach(([y,list],i)=>{const sum=list.reduce((a,x)=>a+x[2],0);
- let h=`<div class="col"><div class="yh"><span class="y">${y}</span><span class="n">${sum} סרטונים</span></div>`;
- list.forEach(([e,t,n])=>h+=`<div class="row"><span class="e">${e}</span><span class="t">${t}</span><span class="c">${n}</span></div>`);
- if(i==2)h+=`<div class="total"><div class="big">815</div><div class="lbl">סרטונים בסך הכול</div><div class="s">שוש מסבירה כל נושא<br>שמופיע במבחן</div></div>`;
- cols.innerHTML+=h+'</div>';});
-</script></body></html>
+  // Published videos per course, typed in by hand from each app's videos.js.
+  // Keyed by the subject in app.js; a live tool missing here has no video course and is left off.
+  const VIDEOS = {
+    'Linear Algebra & Data Representation A': 57,
+    'Discrete Math for CS': 63,
+    'From Silicon to High-Level Language': 56,
+    'Intro to Analysis': 58,
+    'Computational & Programming Thinking': 48,
+    'Intro to CS (C, legacy)': 35,
+    'Discrete Math 2': 34,
+    'Data Structures': 33,
+    'Advanced Programming Workshop': 33,
+    'Object-Oriented Programming': 28,
+    'Calculus 2': 42,
+    'Algebra 2': 37,
+    'Algorithms 1': 33,
+    'Probability': 55,
+    'Data Science': 30,
+    'Computer Networks': 39,
+    'Software Engineering': 35,
+    'Machine Learning': 36,
+    'Automata': 34,
+    'Computability': 29,
+  };
+  const SHORT = {
+    'Advanced Programming Workshop': 'Prog. Workshop',
+    'From Silicon to High-Level Language': 'Silicon to HLL',
+    'Linear Algebra & Data Representation A': 'Linear Algebra A',
+    'Computational & Programming Thinking': 'Comp. Thinking',
+    'Intro to CS (C, legacy)': 'Intro to CS (C)',
+    'Object-Oriented Programming': 'OOP',
+    'Discrete Math for CS': 'Discrete Math 1',
+    'Software Engineering': 'Software Eng.',
+  };
+  const rgba = (hex, a) => {
+    const n = parseInt(hex.slice(1), 16);
+    return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`;
+  };
+  const list = tools.filter((t) => t.status === 'live' && VIDEOS[t.subject]);
+  const total = list.reduce((s, t) => s + VIDEOS[t.subject], 0);
+  document.getElementById('count').textContent = `${total} VIDEOS`;
+  const board = document.getElementById('board');
+  [...new Set(list.map((t) => t.year))].forEach((year) => {
+    const ys = list.filter((t) => t.year === year);
+    const sum = ys.reduce((s, t) => s + VIDEOS[t.subject], 0);
+    const yr = document.createElement('div');
+    yr.className = 'yr';
+    yr.innerHTML = `<div class="yr-head mono"><b>YEAR ${year}</b>${sum} VIDEOS</div><div class="grid"></div>`;
+    ys.forEach((t) => {
+      const el = document.createElement('div');
+      el.className = 'tile';
+      el.style.cssText = `--a:${t.accent}; --ad:${rgba(t.accent, .42)}; --af:${rgba(t.accent, .16)}`;
+      el.innerHTML = `<span class="g">${glyphs[t.glyph]}</span><span class="t">${SHORT[t.subject] || t.subject}</span><span class="n">${VIDEOS[t.subject]}</span>`;
+      yr.lastChild.appendChild(el);
+    });
+    board.appendChild(yr);
+  });
+</script>
+<script src="../signal.js"></script>
+</body>
+</html>

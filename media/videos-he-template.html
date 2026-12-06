@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head>
+<!-- Hebrew social card (videos-he.png). Screenshot at 1600x1600 (see README). Counts are hand-entered from each app's videos.js. --><meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1600px;height:1600px;overflow:hidden;font-family:'Rubik','Noto Color Emoji',sans-serif;color:#fff;
+ background:radial-gradient(900px 700px at 100% 0%,#143a3a 0%,transparent 60%),radial-gradient(800px 600px at 0% 100%,#2a1f4a 0%,transparent 60%),#0a0c16}
+.wrap{padding:84px 90px 0}
+header{display:flex;justify-content:space-between;align-items:flex-start}
+.pill{display:inline-block;background:#2dd4bf;color:#0a0c16;font-weight:700;font-size:38px;padding:14px 40px;border-radius:40px}
+h1{font-size:118px;font-weight:900;line-height:1.02;margin:26px 0 22px;letter-spacing:-1px}
+.sub{font-size:36px;color:#a8acc8}.sub b{color:#2dd4bf;font-weight:900}
+.shosh{width:300px;height:300px;margin-top:10px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:46px}
+.col{display:flex;flex-direction:column;gap:14px}
+.yh{display:flex;justify-content:space-between;align-items:baseline;padding:0 6px 10px;border-bottom:2px solid #2dd4bf55;margin-bottom:4px}
+.yh .y{font-size:40px;font-weight:900}
+.yh .n{font-size:30px;font-weight:700;color:#2dd4bf}
+.row{display:flex;align-items:center;gap:14px;background:#171a33;border:2px solid #262a4d;border-radius:18px;height:68px;padding:0 20px}
+.row .e{font-size:32px;width:40px;text-align:center}
+.row .t{flex:1;font-size:29px;font-weight:700;white-space:nowrap}
+.row .c{font-size:27px;color:#9a9ec0;font-weight:500}
+.total{margin-top:14px;flex:1;border-radius:26px;background:linear-gradient(160deg,#1d5c55,#171a33 75%);border:2px solid #2dd4bf88;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.total .big{font-size:170px;font-weight:900;line-height:1;color:#2dd4bf}
+.total .lbl{font-size:40px;font-weight:700;margin-top:10px}
+.total .s{font-size:27px;color:#a8acc8;margin-top:12px}
+footer{position:absolute;bottom:70px;left:90px;right:90px;display:flex;justify-content:space-between;align-items:center}
+footer .l{font-size:44px;font-weight:700;color:#2dd4bf}
+footer .u{font-size:46px;font-weight:700;direction:ltr}
+</style></head><body><div class="wrap">
+<header>
+ <div><span class="pill">שנים א׳–ג׳ במדעי המחשב</span>
+  <h1>כל התואר<br>בווידאו, באוויר!</h1>
+  <div class="sub">20 קורסים, צעד אחר צעד, עם המרצה שלכם: <b>שוש</b></div></div>
+ <img class="shosh" src="shosh-wave.svg">
+</header>
+<div class="cols" id="cols"></div>
+</div>
+<footer><div class="l">815 סרטונים, בחינם</div><div class="u">adirbuskila.github.io</div></footer>
+<script>
+const Y=[
+ ['שנה א׳',[['💡','חשיבה חישובית ותכנותית',48],['🧮','אלגברה לינארית',57],['♾️','מתמטיקה בדידה 1',63],['🔌','מסיליקון לשפה עילית',56],['📐','מבוא לאנליזה',58],['🐍','מבוא למדעי המחשב',35],['🔗','מתמטיקה בדידה 2',34],['🌳','מבני נתונים',33],['🛠️','סדנה מתקדמת בתכנות',33],['🧩','תכנות מונחה עצמים',28]]],
+ ['שנה ב׳',[['🧮','אינפי 2',42],['📐','אלגברה 2',37],['🧠','אלגוריתמים 1',33],['🎲','הסתברות',55],['📊','מבוא למדעי הנתונים',30],['🌐','רשתות תקשורת',39],['🧩','הנדסת תוכנה',35],['🤖','למידת מכונה',36]]],
+ ['שנה ג׳',[['🔀','אוטומטים ושפות פורמליות',34],['⚙️','חישוביות וסיבוכיות',29]]]];
+const cols=document.getElementById('cols');
+Y.forEach(([y,list],i)=>{const sum=list.reduce((a,x)=>a+x[2],0);
+ let h=`<div class="col"><div class="yh"><span class="y">${y}</span><span class="n">${sum} סרטונים</span></div>`;
+ list.forEach(([e,t,n])=>h+=`<div class="row"><span class="e">${e}</span><span class="t">${t}</span><span class="c">${n}</span></div>`);
+ if(i==2)h+=`<div class="total"><div class="big">815</div><div class="lbl">סרטונים בסך הכול</div><div class="s">שוש מסבירה כל נושא<br>שמופיע במבחן</div></div>`;
+ cols.innerHTML+=h+'</div>';});
+</script></body></html>

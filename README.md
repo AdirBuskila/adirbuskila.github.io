@@ -9,11 +9,11 @@ Hand-rolled static site — no framework, no build step, no dependencies.
 
 ## Video courses
 
-[![All years in video: 815 videos across 20 courses](media/videos.png)](https://adirbuskila.github.io/)
+[![Every course, on video: 815 videos across 20 courses](media/videos.png)](https://adirbuskila.github.io/)
 
-Every course app has a video course: short Hebrew lessons, presented by Shosh,
-that walk through the exam material step by step. **815 videos across 20 courses
-are live on YouTube, free:**
+Every course app has a video course: short lessons, presented by Shosh, that walk
+through the exam material step by step. **815 videos across 20 courses are live
+on YouTube, free:**
 
 | Year | Courses | Videos |
 |---|---|---|
@@ -21,15 +21,20 @@ are live on YouTube, free:**
 | Year 2 | Probability (55), Calculus 2 (42), Computer Networks (39), Algebra 2 (37), Machine Learning (36), Software Engineering (35), Algorithms 1 (33), Data Science (30) | 307 |
 | Year 3 | Automata (34), Computability (29) | 63 |
 
-Each app lists its videos in its own `videos.js`. The card above is a 1600×1600
-screenshot of [`media/videos-template.html`](media/videos-template.html), whose counts are typed in by hand.
-After you publish more videos, update the counts in the template and re-shoot it:
+Each app lists its videos in its own `videos.js`. The card above is a 1600×900
+screenshot of [`media/videos-template.html`](media/videos-template.html). Like the OG
+card, it loads `app.js` for the tiles, glyphs and accents; the per-course counts
+are typed by hand in its `VIDEOS` map, and the totals add themselves up. After
+publishing more videos, update that map and re-shoot:
 
 ```
-& "C:\Program Files\Google\Chrome\Application\chrome.exe" --headless=new --hide-scrollbars `
-  --window-size=1600,1600 --virtual-time-budget=3000 `
+& "C:\Program Files\Google\Chrome\Application\chrome.exe" --headless=new --disable-gpu `
+  --enable-unsafe-swiftshader --force-prefers-reduced-motion `
+  --hide-scrollbars --window-size=1600,900 --virtual-time-budget=9000 `
   --screenshot="media/videos.png" "file:///$PWD/media/videos-template.html".Replace('\','/')
 ```
+
+`media/videos-he.png` is the Hebrew square version for social posts.
 
 ## The look
 
